@@ -1,0 +1,5 @@
+# Fichiers de travail : ils restent sur l'ordinateur
+# mais ne sont jamais envoyés sur GitHub (donc jamais publics).
+CLAUDE.md
+SPEC.md
+.claude/

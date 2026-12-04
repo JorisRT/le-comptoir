@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos — Le Comptoir</title>
+  <meta name="description" content="L'histoire du Comptoir, l'équipe qui vous accueille chaque jour et quelques images de la maison.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE (identique sur toutes les pages) ===== -->
+  <header class="entete">
+    <a class="logo" href="index.html">Le Comptoir</a>
+    <!-- Bouton du menu mobile : caché tant que le JavaScript ne l'active pas -->
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span aria-hidden="true">☰</span> Menu
+    </button>
+    <nav class="navigation" id="menu-principal" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="carte.html">La carte</a></li>
+        <li><a href="a-propos.html" aria-current="page">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <h1>À propos</h1>
+
+    <section aria-labelledby="titre-histoire">
+      <h2 id="titre-histoire">Notre histoire</h2>
+      <p>Le Comptoir a ouvert ses portes en 2019, dans l'ancienne mercerie du quartier. Nous avons gardé le parquet d'origine, les grandes vitrines et le vieux comptoir en chêne qui a donné son nom à la maison.</p>
+      <p>Notre idée était simple : un endroit où l'on prend le temps. On y vient pour un café avant le travail, pour lire le journal le samedi ou pour goûter le dimanche en famille.</p>
+      <p>Sept ans plus tard, beaucoup de nos clients sont devenus des habitués, et certains des amis. Merci de faire vivre le Comptoir avec nous.</p>
+    </section>
+
+    <section class="equipe" aria-labelledby="titre-equipe">
+      <h2 id="titre-equipe">L'équipe</h2>
+
+      <article class="membre">
+        <img src="images/equipe-marc.svg" alt="Marc, souriant derrière le comptoir, une tasse à la main" width="600" height="400">
+        <h3>Marc, au comptoir</h3>
+        <p>Fondateur et barista. Il règle le moulin chaque matin et connaît la commande de tout le quartier.</p>
+      </article>
+
+      <article class="membre">
+        <img src="images/equipe-lea.svg" alt="Léa en tablier, sortant une plaque de financiers du four" width="600" height="400">
+        <h3>Léa, en pâtisserie</h3>
+        <p>Elle arrive avant tout le monde pour préparer les gâteaux du jour. Sa tarte aux pommes part souvent avant midi.</p>
+      </article>
+
+      <article class="membre">
+        <img src="images/equipe-sami.svg" alt="Sami apporte un plateau de cafés en salle" width="600" height="400">
+        <h3>Sami, au service</h3>
+        <p>Toujours un mot gentil et une recommandation de lecture. C'est lui qui gère le coin livres partagés.</p>
+      </article>
+    </section>
+
+    <section class="galerie" aria-labelledby="titre-galerie">
+      <h2 id="titre-galerie">En images</h2>
+      <ul class="liste-galerie">
+        <li>
+          <figure>
+            <img src="images/galerie-1.svg" alt="La devanture vert bouteille du Comptoir et son enseigne peinte" width="600" height="400">
+            <figcaption>La devanture, côté rue.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/galerie-2.svg" alt="Le comptoir en chêne et la machine à expresso" width="600" height="400">
+            <figcaption>Le zinc… qui est en fait en chêne.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/galerie-3.svg" alt="Un cappuccino décoré d'un cœur en mousse de lait" width="600" height="400">
+            <figcaption>Un cappuccino du matin.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/galerie-4.svg" alt="Une tarte aux pommes entière posée sur le comptoir" width="600" height="400">
+            <figcaption>La tarte du jour, tout juste sortie du four.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/galerie-5.svg" alt="Quatre tables en terrasse sous les tilleuls" width="600" height="400">
+            <figcaption>La terrasse, dès les beaux jours.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="images/galerie-6.svg" alt="Un fauteuil près d'une étagère de livres partagés" width="600" height="400">
+            <figcaption>Le coin lecture : prenez un livre, laissez un livre.</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE (identique sur toutes les pages) ===== -->
+  <footer class="pied-de-page">
+    <section aria-labelledby="pied-adresse">
+      <h2 id="pied-adresse">Nous trouver</h2>
+      <address>
+        Le Comptoir<br>
+        12 rue des Tilleuls<br>
+        69004 Lyon<br>
+        <a href="tel:+33465712438">04 65 71 24 38</a>
+      </address>
+    </section>
+    <section aria-labelledby="pied-horaires">
+      <h2 id="pied-horaires">Horaires</h2>
+      <p>Mardi – samedi : 7 h 30 – 19 h<br>
+        Dimanche : 8 h 30 – 13 h<br>
+        Lundi : fermé</p>
+    </section>
+    <section aria-labelledby="pied-reseaux">
+      <h2 id="pied-reseaux">Suivez-nous</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+      </ul>
+    </section>
+    <p class="copyright">© 2026 Le Comptoir · Site de démonstration : Le Comptoir est un café imaginaire.</p>
+  </footer>
+</body>
+</html>

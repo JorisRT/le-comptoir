@@ -1,0 +1,672 @@
+/* =========================================================
+   Le Comptoir — feuille de style
+   Direction visuelle : « Bistrot parisien classique »
+   Écrite « mobile d'abord » : les règles de base visent le
+   téléphone, les écrans plus larges viendront plus tard
+   avec des @media (min-width: …).
+   ========================================================= */
+
+
+/* ---------- 1. Couleurs et polices (définies une seule fois) ---------- */
+
+:root {
+  /* Couleurs */
+  --creme: #F6EFE3;          /* fond de page */
+  --creme-fonce: #EBDFCC;    /* encadrés et bandeaux */
+  --brun-cafe: #3B2618;      /* texte et titres */
+  --brun-doux: #6B4E3A;      /* texte secondaire */
+  --caramel-fonce: #8A5A24;  /* prix, seulement sur fond crème */
+  --caramel: #B5793A;        /* filets décoratifs, jamais du texte */
+  --vert-bouteille: #1F4D3A; /* boutons et liens */
+
+  /* Polices déjà installées sur l'ordinateur */
+  --police-titres: Georgia, "Times New Roman", serif;
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+
+/* ---------- 2. Bases ---------- */
+
+/* La largeur d'un bloc inclut ses marges intérieures et sa bordure */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--creme);
+  color: var(--brun-cafe);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titres);
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--vert-bouteille);
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+/* Le contenu principal ne colle pas aux bords de l'écran.
+   Sur grand écran, il ne dépasse pas 60rem (environ 960 px)
+   et se centre (margin auto à gauche et à droite) */
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Un élément avec l'attribut hidden reste toujours caché,
+   même si une autre règle lui donne un display (grid, flex…).
+   Le JavaScript s'en sert pour cacher les produits filtrés. */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ---------- 3. Pas de débordement sur téléphone (375 px) ---------- */
+
+/* Une image ne dépasse jamais la largeur de l'écran
+   et garde ses proportions */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Le plan OpenStreetMap rétrécit aussi */
+iframe {
+  max-width: 100%;
+}
+
+
+/* ---------- 4. Accessibilité clavier ---------- */
+
+/* Contour bien visible autour de l'élément atteint avec Tab */
+:focus-visible {
+  outline: 3px solid var(--vert-bouteille);
+  outline-offset: 3px;
+}
+
+/* Lien « Aller au contenu » : caché hors de l'écran,
+   il apparaît en haut à gauche au premier appui sur Tab */
+.lien-evitement {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.lien-evitement:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--vert-bouteille);
+  color: var(--creme);
+  z-index: 10;
+}
+
+
+/* ---------- 5. En-tête : logo et navigation ---------- */
+
+/* Le logo et le menu se placent côte à côte s'il y a la place,
+   sinon le menu passe à la ligne (flex-wrap) */
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem;
+  border-bottom: 3px double var(--caramel); /* double filet façon menu */
+}
+
+.logo {
+  font-family: var(--police-titres);
+  font-size: 1.75rem;
+  font-style: italic;
+  color: var(--brun-cafe);
+  text-decoration: none;
+}
+
+/* Les liens du menu sur une ligne, sans puces */
+.navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--vert-bouteille);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+/* Un trait caramel apparaît au survol */
+.navigation a:hover {
+  border-bottom-color: var(--caramel);
+}
+
+/* La page en cours est soulignée en vert */
+.navigation a[aria-current="page"] {
+  border-bottom-color: var(--vert-bouteille);
+}
+
+/* --- Menu mobile (« burger ») ---
+   Sans JavaScript : le bouton reste caché et le menu visible.
+   Le JavaScript ajoute la classe .menu-actif à l'en-tête :
+   le bouton apparaît et le menu se replie (sur téléphone).
+   Un clic sur le bouton ajoute .menu-ouvert : le menu s'affiche. */
+
+.bouton-menu {
+  display: none;
+  padding: 0.4rem 0.9rem;
+  background-color: transparent;
+  color: var(--vert-bouteille);
+  font: inherit;
+  border: 1px solid var(--vert-bouteille);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.menu-actif .bouton-menu {
+  display: inline-block;
+}
+
+/* Menu replié : caché, et donc aussi sauté par la touche Tab */
+.menu-actif .navigation {
+  display: none;
+  width: 100%; /* une fois ouvert, il prend toute la ligne sous le logo */
+}
+
+.menu-actif.menu-ouvert .navigation {
+  display: block;
+}
+
+/* Ouvert sur téléphone, les liens s'empilent les uns sous les autres */
+.menu-actif .navigation ul {
+  flex-direction: column;
+}
+
+/* À partir de 768 px : plus besoin du bouton,
+   le menu est toujours visible, sur une ligne */
+@media (min-width: 768px) {
+  .menu-actif .bouton-menu {
+    display: none;
+  }
+
+  .menu-actif .navigation {
+    display: block;
+    width: auto;
+  }
+
+  .menu-actif .navigation ul {
+    flex-direction: row;
+  }
+}
+
+
+/* ---------- 6. Pied de page ---------- */
+
+.pied-de-page {
+  margin-top: 2rem;
+  padding: 1.5rem 1rem;
+  background-color: var(--creme-fonce);
+  border-top: 3px double var(--caramel);
+}
+
+.pied-de-page section {
+  margin-bottom: 1.5rem;
+}
+
+.pied-de-page h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+/* Le navigateur met l'adresse en italique par défaut : on l'annule */
+.pied-de-page address {
+  font-style: normal;
+}
+
+.pied-de-page p {
+  margin: 0;
+}
+
+.pied-de-page ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copyright {
+  padding-top: 1rem;
+  border-top: 1px solid var(--caramel);
+  color: var(--brun-doux);
+  font-size: 0.875rem;
+}
+
+/* À partir de 768 px (tablette) : les 3 blocs du pied de page
+   se mettent côte à côte en 3 colonnes */
+@media (min-width: 768px) {
+  .entete {
+    padding: 1rem 2rem;
+  }
+
+  .pied-de-page {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .pied-de-page section {
+    margin-bottom: 0;
+  }
+
+  /* La ligne © occupe toute la largeur, sous les 3 colonnes */
+  .copyright {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ---------- 7. Boutons ---------- */
+
+/* Les liens .bouton prennent l'allure de boutons vert bouteille */
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--vert-bouteille);
+  color: var(--creme);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+/* Au survol, le bouton fonce vers le brun café */
+.bouton:hover {
+  background-color: var(--brun-cafe);
+}
+
+
+/* ---------- 8. Page d'accueil ---------- */
+
+/* La grande image d'ambiance */
+.accueil-hero img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.accueil-hero h1 {
+  margin: 1.5rem 0 0.5rem;
+  font-style: italic;
+}
+
+.accroche {
+  font-size: 1.15rem;
+  color: var(--brun-doux);
+}
+
+/* Indicateur ouvert/fermé (accueil et contact) : un encadré
+   avec un trait caramel à gauche, comme une note sur l'ardoise */
+.statut-ouverture {
+  padding: 0.5rem 1rem;
+  background-color: var(--creme-fonce);
+  border-left: 4px solid var(--caramel);
+}
+
+/* Classes ajoutées par le JavaScript :
+   trait vert quand c'est ouvert, brun quand c'est fermé */
+.statut-ouverture.est-ouvert {
+  border-left-color: var(--vert-bouteille);
+  font-weight: bold;
+}
+
+.statut-ouverture.est-ferme {
+  border-left-color: var(--brun-doux);
+}
+
+/* Les 3 points forts */
+.points-forts {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--caramel);
+}
+
+.points-forts h2 {
+  font-style: italic;
+  text-align: center;
+}
+
+/* Chaque point fort est une carte crème foncé */
+.point-fort {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: var(--creme-fonce);
+  border-radius: 4px;
+}
+
+.point-fort img {
+  display: block;
+  width: 100%;
+}
+
+.point-fort h3 {
+  margin: 1rem 0 0.5rem;
+}
+
+.point-fort p {
+  margin: 0;
+}
+
+/* À partir de 768 px : titres plus grands et
+   les 3 points forts côte à côte */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.75rem;
+  }
+
+  .points-forts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Le titre « Ce qui nous tient à cœur » reste au-dessus,
+     sur toute la largeur */
+  .points-forts h2 {
+    grid-column: 1 / -1;
+  }
+
+  .point-fort {
+    margin-bottom: 0;
+  }
+}
+
+
+/* ---------- 9. Page Carte : façon menu de bistrot imprimé ---------- */
+
+/* Le menu reste étroit et centré, comme une carte posée sur la table */
+.introduction,
+.categorie {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Le titre « La carte » et l'introduction sont centrés,
+   comme l'en-tête d'un menu imprimé */
+.titre-carte {
+  font-style: italic;
+  text-align: center;
+}
+
+.introduction {
+  color: var(--brun-doux);
+  font-style: italic;
+  text-align: center;
+}
+
+.categorie {
+  margin-top: 2.5rem;
+}
+
+/* Titre de catégorie centré, en italique, sur un double filet */
+.categorie h2 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  font-style: italic;
+  text-align: center;
+  border-bottom: 3px double var(--caramel);
+}
+
+.liste-produits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chaque produit est une petite grille de 2 colonnes :
+   - ligne 1 : le nom (à gauche) et le prix (à droite)
+   - ligne 2 : la description, sur toute la largeur */
+.produit {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--caramel); /* filet fin entre les plats */
+}
+
+/* Le nom du produit, suivi de pointillés jusqu'au prix */
+.produit h3 {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* ::after ajoute un élément vide après le nom : il s'étire (flex: 1)
+   et sa bordure du bas en pointillés dessine les points de conduite */
+.produit h3::after {
+  content: "";
+  flex: 1;
+  min-width: 1rem;
+  margin: 0 0.5rem 0.3rem;
+  border-bottom: 2px dotted var(--caramel);
+}
+
+/* La description, sous le nom, sur toute la largeur */
+.produit p {
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  color: var(--brun-doux);
+  font-size: 0.95rem;
+}
+
+/* Le prix, en caramel foncé, sur la première ligne à droite */
+.produit .prix {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0;
+  color: var(--caramel-fonce);
+  font-family: var(--police-titres);
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+
+/* Les boutons de filtre (ajoutés par le JavaScript) :
+   centrés au-dessus du menu, ils passent à la ligne si besoin */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 1.5rem auto 0;
+}
+
+/* Bouton non choisi : contour vert, fond transparent */
+.filtre {
+  padding: 0.4rem 0.9rem;
+  background-color: transparent;
+  color: var(--vert-bouteille);
+  font: inherit;
+  border: 1px solid var(--vert-bouteille);
+  border-radius: 999px; /* bords tout ronds, comme une étiquette */
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.filtre:hover {
+  background-color: var(--creme-fonce);
+}
+
+/* Bouton choisi : fond vert bouteille, texte crème */
+.filtre[aria-pressed="true"] {
+  background-color: var(--vert-bouteille);
+  color: var(--creme);
+}
+
+
+/* ---------- 10. Page À propos : équipe et galerie ---------- */
+
+.equipe,
+.galerie {
+  margin-top: 2.5rem;
+}
+
+/* Chaque membre de l'équipe est une carte crème foncé,
+   comme les points forts de l'accueil */
+.membre {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: var(--creme-fonce);
+  border-radius: 4px;
+}
+
+.membre img {
+  display: block;
+  width: 100%;
+}
+
+.membre h3 {
+  margin: 1rem 0 0.5rem;
+}
+
+.membre p {
+  margin: 0;
+}
+
+/* La galerie : 2 photos par ligne sur téléphone */
+.liste-galerie {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Le navigateur ajoute des marges autour de <figure> : on les retire */
+.liste-galerie figure {
+  margin: 0;
+}
+
+.liste-galerie img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+/* La légende sous chaque photo */
+.liste-galerie figcaption {
+  margin-top: 0.25rem;
+  color: var(--brun-doux);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* À partir de 768 px : l'équipe sur 3 colonnes,
+   la galerie sur 3 photos par ligne */
+@media (min-width: 768px) {
+  .equipe {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .equipe h2 {
+    grid-column: 1 / -1;
+  }
+
+  .membre {
+    margin-bottom: 0;
+  }
+
+  .liste-galerie {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+
+/* ---------- 11. Page Contact : horaires, adresse et plan ---------- */
+
+/* Le tableau des horaires, façon menu : filets fins entre les jours */
+.tableau-horaires {
+  width: 100%;
+  max-width: 26rem;
+  border-collapse: collapse; /* une seule ligne entre deux cases */
+}
+
+.tableau-horaires caption {
+  padding-bottom: 0.5rem;
+  color: var(--brun-doux);
+  font-style: italic;
+  text-align: left;
+}
+
+.tableau-horaires th,
+.tableau-horaires td {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--caramel);
+  text-align: left;
+}
+
+/* Les horaires alignés à droite, comme les prix de la carte */
+.tableau-horaires td,
+.tableau-horaires thead th:last-child {
+  text-align: right;
+}
+
+/* La ligne de titre (Jour / Horaires) sur un double filet */
+.tableau-horaires thead th {
+  font-family: var(--police-titres);
+  font-style: italic;
+  font-weight: normal;
+  border-bottom: 3px double var(--caramel);
+}
+
+/* Le nom des jours en texte normal, pas en gras */
+.tableau-horaires tbody th {
+  font-weight: normal;
+}
+
+/* Le navigateur met l'adresse en italique par défaut : on l'annule */
+main address {
+  font-style: normal;
+}
+
+/* Le plan prend toute la largeur disponible, avec un filet caramel */
+.carte-plan {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--caramel);
+  border-radius: 4px;
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact et infos pratiques — Le Comptoir</title>
+  <meta name="description" content="Horaires, adresse, plan d'accès et coordonnées du Comptoir, café de quartier à Lyon.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE (identique sur toutes les pages) ===== -->
+  <header class="entete">
+    <a class="logo" href="index.html">Le Comptoir</a>
+    <!-- Bouton du menu mobile : caché tant que le JavaScript ne l'active pas -->
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span aria-hidden="true">☰</span> Menu
+    </button>
+    <nav class="navigation" id="menu-principal" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="carte.html">La carte</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <h1>Contact et infos pratiques</h1>
+    <!-- Le JavaScript remplacera ce texte par « Ouvert, ferme à 19 h » ou « Fermé, ouvre demain à 7 h 30 » -->
+    <p class="statut-ouverture" id="statut-ouverture">Ouvert du mardi au samedi de 7 h 30 à 19 h, le dimanche de 8 h 30 à 13 h.</p>
+
+    <section aria-labelledby="titre-horaires">
+      <h2 id="titre-horaires">Horaires de la semaine</h2>
+      <table class="tableau-horaires">
+        <caption>Horaires d'ouverture de la semaine</caption>
+        <thead>
+          <tr>
+            <th scope="col">Jour</th>
+            <th scope="col">Horaires</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Lundi</th>
+            <td>Fermé</td>
+          </tr>
+          <tr>
+            <th scope="row">Mardi</th>
+            <td>7 h 30 – 19 h</td>
+          </tr>
+          <tr>
+            <th scope="row">Mercredi</th>
+            <td>7 h 30 – 19 h</td>
+          </tr>
+          <tr>
+            <th scope="row">Jeudi</th>
+            <td>7 h 30 – 19 h</td>
+          </tr>
+          <tr>
+            <th scope="row">Vendredi</th>
+            <td>7 h 30 – 19 h</td>
+          </tr>
+          <tr>
+            <th scope="row">Samedi</th>
+            <td>7 h 30 – 19 h</td>
+          </tr>
+          <tr>
+            <th scope="row">Dimanche</th>
+            <td>8 h 30 – 13 h</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="titre-coordonnees">
+      <h2 id="titre-coordonnees">Nous joindre</h2>
+      <address>
+        Le Comptoir<br>
+        12 rue des Tilleuls<br>
+        69004 Lyon<br>
+        Téléphone : <a href="tel:+33465712438">04 65 71 24 38</a><br>
+        E-mail : <a href="mailto:bonjour@lecomptoir.example">bonjour@lecomptoir.example</a>
+      </address>
+      <p>Une question, une commande de gâteau pour un anniversaire ? Passez nous voir ou écrivez-nous, nous vous répondons avec plaisir.</p>
+    </section>
+
+    <section aria-labelledby="titre-acces">
+      <h2 id="titre-acces">Venir au Comptoir</h2>
+      <p>À deux minutes à pied du métro Croix-Rousse. Arceaux à vélos juste devant la vitrine.</p>
+      <iframe
+        class="carte-plan"
+        title="Plan d'accès au Comptoir sur OpenStreetMap"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=4.8250%2C45.7710%2C4.8400%2C45.7790&amp;layer=mapnik&amp;marker=45.7750%2C4.8325"
+        width="600"
+        height="400"
+        loading="lazy"></iframe>
+      <p><a href="https://www.openstreetmap.org/?mlat=45.7750&amp;mlon=4.8325#map=17/45.7750/4.8325">Voir sur une carte plus grande</a></p>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE (identique sur toutes les pages) ===== -->
+  <footer class="pied-de-page">
+    <section aria-labelledby="pied-adresse">
+      <h2 id="pied-adresse">Nous trouver</h2>
+      <address>
+        Le Comptoir<br>
+        12 rue des Tilleuls<br>
+        69004 Lyon<br>
+        <a href="tel:+33465712438">04 65 71 24 38</a>
+      </address>
+    </section>
+    <section aria-labelledby="pied-horaires">
+      <h2 id="pied-horaires">Horaires</h2>
+      <p>Mardi – samedi : 7 h 30 – 19 h<br>
+        Dimanche : 8 h 30 – 13 h<br>
+        Lundi : fermé</p>
+    </section>
+    <section aria-labelledby="pied-reseaux">
+      <h2 id="pied-reseaux">Suivez-nous</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+      </ul>
+    </section>
+    <p class="copyright">© 2026 Le Comptoir · Site de démonstration : Le Comptoir est un café imaginaire.</p>
+  </footer>
+</body>
+</html>

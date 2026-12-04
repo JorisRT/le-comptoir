@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La carte — Le Comptoir</title>
+  <meta name="description" content="La carte du Comptoir : cafés, thés, boissons fraîches, pâtisseries maison et petite restauration salée.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE (identique sur toutes les pages) ===== -->
+  <header class="entete">
+    <a class="logo" href="index.html">Le Comptoir</a>
+    <!-- Bouton du menu mobile : caché tant que le JavaScript ne l'active pas -->
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span aria-hidden="true">☰</span> Menu
+    </button>
+    <nav class="navigation" id="menu-principal" aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="carte.html" aria-current="page">La carte</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <h1 class="titre-carte">La carte</h1>
+    <p class="introduction">Tout est préparé sur place, avec des produits de saison et un café torréfié dans le quartier. Les prix s'entendent service compris.</p>
+
+    <!-- Boutons de filtre : cachés (hidden) tant que le JavaScript ne les active pas.
+         Sans JavaScript, toute la carte reste visible. -->
+    <div class="filtres" role="group" aria-label="Filtrer la carte" hidden>
+      <button class="filtre" type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+      <button class="filtre" type="button" data-filtre="chaud" aria-pressed="false">Boissons chaudes</button>
+      <button class="filtre" type="button" data-filtre="frais" aria-pressed="false">Boissons fraîches</button>
+      <button class="filtre" type="button" data-filtre="sucre" aria-pressed="false">Sucré</button>
+      <button class="filtre" type="button" data-filtre="sale" aria-pressed="false">Salé</button>
+    </div>
+
+
+    <section class="categorie" aria-labelledby="titre-chaud">
+      <h2 id="titre-chaud">Boissons chaudes</h2>
+      <ul class="liste-produits">
+        <li class="produit" data-categorie="chaud">
+          <h3>Expresso</h3>
+          <p>Notre mélange maison, corsé et rond.</p>
+          <p class="prix">1,80 €</p>
+        </li>
+        <li class="produit" data-categorie="chaud">
+          <h3>Café allongé</h3>
+          <p>Un expresso adouci d'eau chaude, pour prendre son temps.</p>
+          <p class="prix">2,20 €</p>
+        </li>
+        <li class="produit" data-categorie="chaud">
+          <h3>Cappuccino</h3>
+          <p>Expresso, lait chauffé et mousse onctueuse.</p>
+          <p class="prix">3,50 €</p>
+        </li>
+        <li class="produit" data-categorie="chaud">
+          <h3>Chocolat chaud à l'ancienne</h3>
+          <p>Chocolat noir fondu dans du lait entier, chantilly sur demande.</p>
+          <p class="prix">4,20 €</p>
+        </li>
+        <li class="produit" data-categorie="chaud">
+          <h3>Thé ou infusion</h3>
+          <p>Une sélection de thés en vrac : <span lang="en">Earl Grey</span>, thé vert jasmin, verveine-menthe.</p>
+          <p class="prix">3,00 €</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categorie" aria-labelledby="titre-frais">
+      <h2 id="titre-frais">Boissons fraîches</h2>
+      <ul class="liste-produits">
+        <li class="produit" data-categorie="frais">
+          <h3>Citronnade maison</h3>
+          <p>Citrons pressés, une touche de menthe fraîche et peu de sucre.</p>
+          <p class="prix">4,00 €</p>
+        </li>
+        <li class="produit" data-categorie="frais">
+          <h3>Café glacé</h3>
+          <p>Expresso double versé sur glaçons, avec ou sans lait.</p>
+          <p class="prix">3,80 €</p>
+        </li>
+        <li class="produit" data-categorie="frais">
+          <h3>Jus de pomme fermier</h3>
+          <p>Pur jus, d'un verger des monts du Lyonnais.</p>
+          <p class="prix">3,50 €</p>
+        </li>
+        <li class="produit" data-categorie="frais">
+          <h3>Thé glacé pêche</h3>
+          <p>Thé noir infusé à froid, pêche de vigne.</p>
+          <p class="prix">3,80 €</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categorie" aria-labelledby="titre-sucre">
+      <h2 id="titre-sucre">Sucré</h2>
+      <ul class="liste-produits">
+        <li class="produit" data-categorie="sucre">
+          <h3>Croissant au beurre</h3>
+          <p>Feuilleté, doré, livré chaque matin par la boulangerie voisine.</p>
+          <p class="prix">1,40 €</p>
+        </li>
+        <li class="produit" data-categorie="sucre">
+          <h3>Financier aux amandes</h3>
+          <p>Moelleux, au beurre noisette, fait maison.</p>
+          <p class="prix">2,50 €</p>
+        </li>
+        <li class="produit" data-categorie="sucre">
+          <h3>Cookie chocolat noisette</h3>
+          <p>Croustillant dehors, fondant dedans.</p>
+          <p class="prix">2,80 €</p>
+        </li>
+        <li class="produit" data-categorie="sucre">
+          <h3>Tarte du jour</h3>
+          <p>Selon la saison et l'humeur de Léa : demandez au comptoir !</p>
+          <p class="prix">4,50 €</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categorie" aria-labelledby="titre-sale">
+      <h2 id="titre-sale">Salé</h2>
+      <ul class="liste-produits">
+        <li class="produit" data-categorie="sale">
+          <h3>Croque-monsieur</h3>
+          <p>Pain de campagne, jambon blanc, comté et béchamel maison.</p>
+          <p class="prix">7,50 €</p>
+        </li>
+        <li class="produit" data-categorie="sale">
+          <h3>Quiche du moment</h3>
+          <p>Servie avec une petite salade verte.</p>
+          <p class="prix">8,00 €</p>
+        </li>
+        <li class="produit" data-categorie="sale">
+          <h3>Tartine avocat-feta</h3>
+          <p>Sur pain au levain, graines torréfiées et citron.</p>
+          <p class="prix">7,00 €</p>
+        </li>
+        <li class="produit" data-categorie="sale">
+          <h3>Soupe de saison</h3>
+          <p>D'octobre à mars, servie avec une tranche de pain grillé.</p>
+          <p class="prix">6,00 €</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE (identique sur toutes les pages) ===== -->
+  <footer class="pied-de-page">
+    <section aria-labelledby="pied-adresse">
+      <h2 id="pied-adresse">Nous trouver</h2>
+      <address>
+        Le Comptoir<br>
+        12 rue des Tilleuls<br>
+        69004 Lyon<br>
+        <a href="tel:+33465712438">04 65 71 24 38</a>
+      </address>
+    </section>
+    <section aria-labelledby="pied-horaires">
+      <h2 id="pied-horaires">Horaires</h2>
+      <p>Mardi – samedi : 7 h 30 – 19 h<br>
+        Dimanche : 8 h 30 – 13 h<br>
+        Lundi : fermé</p>
+    </section>
+    <section aria-labelledby="pied-reseaux">
+      <h2 id="pied-reseaux">Suivez-nous</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/">Facebook</a></li>
+      </ul>
+    </section>
+    <p class="copyright">© 2026 Le Comptoir · Site de démonstration : Le Comptoir est un café imaginaire.</p>
+  </footer>
+</body>
+</html>
